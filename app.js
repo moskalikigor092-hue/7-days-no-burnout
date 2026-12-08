@@ -209,11 +209,13 @@ function renderResults() {
 }
 
 // Карточки «7 тем недели»
+const OBJ = { 1: 'clock', 2: 'bottle', 3: 'sneaker', 4: 'headphones', 5: 'phone', 6: 'apple', 7: 'plant' };
 function renderThemes() {
   const box = $('#themesGrid'); if (!box) return;
   box.innerHTML = DAYS.map(d => `<a href="#challenge" class="theme t${d.n}" data-open="${d.n}">
-      ${pic(PHOTOS[d.n], d.n === 1 ? 900 : 520)}
-      <span class="th-in"><span class="th-k">День ${d.n} · ${d.theme}</span><span class="th-t">${d.title}</span></span>
+      <img class="th-obj" src="img/obj/${OBJ[d.n]}.webp" alt="" loading="lazy" width="500" height="500">
+      <span class="th-num">0${d.n}</span>
+      <span class="th-in"><span class="th-k">${d.theme}</span><span class="th-t">${d.title}</span></span>
       <span class="th-go" aria-hidden="true">→</span></a>`).join('') +
     `<a href="#challenge" class="theme-promo" data-open="1"><span class="tp-num">21</span><span class="tp-txt">задание на неделю — по 10–15 минут в день</span><span class="tp-go">Начать с первого дня <span class="arr">→</span></span></a>`;
   box.querySelectorAll('[data-open]').forEach(a => a.onclick = () => { state.current = +a.dataset.open; save(); renderAll(); });

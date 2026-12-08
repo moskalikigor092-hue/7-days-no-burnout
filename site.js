@@ -20,6 +20,37 @@
   requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('ready'); }); });
   setTimeout(function () { html.classList.add('ready'); }, 400);
 
+
+  // «Разнесённый вид»: предметы разлетаются из центра при загрузке и расходятся дальше при прокрутке
+  var hero = document.querySelector('.hero'), objs = [].slice.call(document.querySelectorAll('.explode .obj'));
+  if (hero && objs.length) {
+    var vec = objs.map(function (o) { var v = o.dataset.v.split(',').map(Number); return { el: o, x: v[0], y: v[1], r: v[2] }; });
+    var spread = function () { return Math.min(innerWidth, 1400) * 0.16; };
+    var place = function (p) {
+      var k = spread();
+      vec.forEach(function (o) { o.el.style.transform = 'translate3d(' + (o.x * p * k).toFixed(1) + 'px,' + (o.y * p * k).toFixed(1) + 'px,0) rotate(' + (o.r * p).toFixed(2) + 'deg)'; });
+    };
+    var scrollP = function () { return Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))); };
+    if (reduced) { place(0); objs.forEach(function (o) { o.classList.add('in'); }); }
+    else {
+      // на старте предметы собраны ближе к центру (p = -1.4) и за 1.2 с разлетаются на места
+      var t0 = null, D = 1200, done = false;
+      var intro = function (t) {
+        if (!t0) t0 = t + 150;
+        var q = Math.min(1, Math.max(0, (t - t0) / D)), e = 1 - Math.pow(1 - q, 4);
+        place(-1.4 * (1 - e) + scrollP() * 1.6);
+        if (q < 1) requestAnimationFrame(intro); else done = true;
+      };
+      objs.forEach(function (o, i) { setTimeout(function () { o.classList.add('in'); }, 150 + i * 50); });
+      requestAnimationFrame(intro);
+      var tick = false;
+      window.addEventListener('scroll', function () {
+        if (!done || tick) return; tick = true;
+        requestAnimationFrame(function () { tick = false; if (scrollY < hero.offsetHeight * 1.2) place(scrollP() * 1.6); });
+      }, { passive: true });
+    }
+  }
+
   // счётчики в первом экране
   if (!reduced) document.querySelectorAll('[data-count]').forEach(function (el) {
     var to = +el.dataset.count, t0 = null;

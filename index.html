@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400;1,500;1,600&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&family=Onest:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,44 +37,27 @@
 
 <main id="main">
 <section class="hero" data-enter>
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="pill e-up">Велнес-челлендж для студентов 1–2 курсов</span>
-      <h1><span class="ln"><span>7 дней</span></span><span class="ln"><span><em class="accent">без выгорания</em></span></span></h1>
-      <p class="lead e-up">Конец семестра, дедлайны, сессия — и сил всё меньше. Этот дневник поможет за неделю вернуть базовые привычки: сон, воду, движение и спокойствие.</p>
-      <div class="btns e-up">
-        <a href="#challenge" class="btn btn-primary">Начать челлендж <span class="arr">→</span></a>
-        <a href="#themes" class="btn btn-ghost">Смотреть темы</a>
-      </div>
-      <div class="hero-stats e-up">
-        <div><b data-count="7">7</b><span>дней</span></div>
-        <div><b data-count="21">21</b><span>задание</span></div>
-        <div><b>10–15</b><span>минут в день</span></div>
-      </div>
+  <div class="explode" aria-hidden="true">
+    <span class="obj o-clock" data-v="-1,-0.9,-18"><img src="img/obj/clock.webp" alt="" width="500" height="500" decoding="async"></span>
+    <span class="obj o-headphones" data-v="1,-0.9,16"><img src="img/obj/headphones.webp" alt="" width="500" height="500" decoding="async"></span>
+    <span class="obj o-sneaker" data-v="-1.2,0.25,-12"><img src="img/obj/sneaker.webp" alt="" width="500" height="500" decoding="async"></span>
+    <span class="obj o-apple" data-v="1.2,0.3,14"><img src="img/obj/apple.webp" alt="" width="500" height="500" decoding="async"></span>
+    <span class="obj o-bottle" data-v="-0.7,1,10"><img src="img/obj/bottle.webp" alt="" width="500" height="500" decoding="async"></span>
+    <span class="obj o-phone" data-v="0.8,1,-12"><img src="img/obj/phone.webp" alt="" width="500" height="500" decoding="async"></span>
+    <span class="obj o-plant" data-v="0.3,-1.1,8"><img src="img/obj/plant.webp" alt="" width="500" height="500" decoding="async"></span>
+  </div>
+  <div class="container hero-in">
+    <span class="pill e-up">Велнес-челлендж для студентов 1–2 курсов</span>
+    <h1><span class="ln"><span class="h-big">7 дней</span></span><span class="ln ln-script"><span class="h-script">без выгорания</span></span></h1>
+    <p class="lead e-up">Конец семестра, дедлайны, сессия — и сил всё меньше. Этот дневник за неделю вернёт базовые привычки: сон, воду, движение и спокойствие.</p>
+    <div class="btns e-up">
+      <a href="#challenge" class="btn btn-lime">Начать челлендж <span class="arr">→</span></a>
+      <a href="#themes" class="btn btn-outline">Смотреть темы</a>
     </div>
-
-    <div class="hero-stage e-media">
-      <figure class="hs-photo"><img src="https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=760&q=75" srcset="https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=760&q=75 1x, https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=1520&q=75 2x" alt="Студенты разговаривают и занимаются в аудитории" width="760" height="507"></figure>
-      <figure class="hs-photo2"><img src="https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?auto=format&fit=crop&w=260&q=75" srcset="https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?auto=format&fit=crop&w=260&q=75 1x, https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?auto=format&fit=crop&w=520&q=75 2x" alt="Записи в дневнике" width="260" height="173"></figure>
-      <div class="chip c1"><span>🌙</span> Сон 7–9 часов</div>
-      <div class="chip c2"><span>💧</span> 6–8 стаканов воды</div>
-      <div class="chip c3"><span>🌬️</span> Дыхание 4-7-8</div>
-      <div class="hero-card frost">
-        <div class="hc-top">
-          <div class="ring-wrap">
-            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-              <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
-              <circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52"/>
-            </svg>
-            <div class="ring-label"><b class="js-pct">0%</b></div>
-          </div>
-          <div><div class="hc-title">Твой прогресс</div><div class="hc-sub">сохраняется в браузере</div></div>
-        </div>
-        <div class="hc-row"><span>Дней пройдено</span><b><span class="js-days-done">0</span> / 7</b></div>
-        <div class="hc-row"><span>Заданий</span><b><span class="js-tasks-done">0</span> / 21</b></div>
-        <div class="hc-row"><span>Дней подряд</span><b class="js-streak">0</b></div>
-      </div>
+    <div class="hero-stats e-up">
+      <div><b data-count="7">7</b><span>дней</span></div>
+      <div><b data-count="21">21</b><span>задание</span></div>
+      <div><b>10–15</b><span>минут в день</span></div>
     </div>
   </div>
 </section>
@@ -164,12 +147,12 @@
 <section id="feedback">
   <div class="container">
     <div class="cta">
-      <img class="cta-bg" src="https://images.unsplash.com/photo-1530047139082-5435ca3c4614?auto=format&fit=crop&w=1200&q=75" srcset="https://images.unsplash.com/photo-1530047139082-5435ca3c4614?auto=format&fit=crop&w=1200&q=75 1x, https://images.unsplash.com/photo-1530047139082-5435ca3c4614?auto=format&fit=crop&w=2400&q=75 2x" alt="" loading="lazy">
+      <img class="cta-obj" src="img/obj/plant.webp" alt="" width="500" height="500" loading="lazy">
       <div class="cta-in">
-        <h2>Расскажи, как прошла <em>неделя</em></h2>
+        <h2>Расскажи, как прошла <em class="accent">неделя</em></h2>
         <p>Короткий анонимный опрос в конце челленджа помогает понять, что сработало, и сделать следующий сезон лучше.</p>
         <p class="fb-note" id="fbNote" hidden>Форма обратной связи появится к началу челленджа.</p>
-        <a href="#" class="btn btn-light" id="feedbackBtn">Оставить отзыв <span class="arr">→</span></a>
+        <a href="#" class="btn btn-primary" id="feedbackBtn">Оставить отзыв <span class="arr">→</span></a>
       </div>
     </div>
   </div>
@@ -197,7 +180,7 @@
   <div class="container copy">© 2026 «7 дней без выгорания» · Яшин И., Симашова П., Казарина В., Заботина К. · Фото: Unsplash</div>
 </footer>
 
-<script src="site.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="site.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
