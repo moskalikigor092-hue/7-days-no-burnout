@@ -181,7 +181,7 @@ section{padding:110px 0;scroll-margin-top:84px;position:relative}
 .theme{position:relative;border-radius:var(--radius);overflow:hidden;color:#fff;display:block;box-shadow:var(--shadow);isolation:isolate;aspect-ratio:4/3;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
 .theme.t1{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .theme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s var(--ease)}
-.theme::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,10,50,0) 35%,rgba(20,10,50,.78) 100%)}
+.theme::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,20,48,0) 25%,rgba(29,20,48,.88) 100%)}
 .th-in{position:absolute;left:22px;right:60px;bottom:20px;display:grid;gap:4px}
 .th-k{font-family:var(--f-label);font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
 .th-t{font-family:var(--f-display);font-size:21px;line-height:1.15}
@@ -245,7 +245,7 @@ section{padding:110px 0;scroll-margin-top:84px;position:relative}
 .dp-side{display:flex;flex-direction:column;gap:14px}
 .dp-media{position:relative;aspect-ratio:4/3;border-radius:20px;color:#fff;overflow:hidden;background:var(--peach-l)}
 .dp-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dp-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,20,48,0) 35%,rgba(29,20,48,.82) 100%)}
+.dp-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,20,48,0) 20%,rgba(29,20,48,.9) 100%)}
 .dp-media-in{z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:24px;position:absolute;inset:0}
 .dp-kicker{font-family:var(--f-label);font-weight:400;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
 .dp-media h3{color:#fff;font-size:clamp(26px,2.6vw,36px)}
@@ -461,7 +461,7 @@ td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
   .chip{font-size:12.5px;padding:7px 12px}
   .chip span{width:22px;height:22px;font-size:12px}
   .chip.c1{right:10px;top:4px}
-  .chip.c2{right:-4px;bottom:150px}
+  .chip.c2{display:none}
   .chip.c3{display:none}
   .themes{grid-template-columns:1fr}
   .theme.t1,.theme-promo{grid-column:auto}
