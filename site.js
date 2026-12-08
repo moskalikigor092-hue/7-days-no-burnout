@@ -18,6 +18,7 @@
 
   // первый экран появляется один раз при загрузке
   requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('ready'); }); });
+  setTimeout(function () { html.classList.add('ready'); }, 400);
 
   // счётчики в первом экране
   if (!reduced) document.querySelectorAll('[data-count]').forEach(function (el) {
