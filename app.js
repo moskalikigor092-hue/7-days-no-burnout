@@ -213,7 +213,7 @@ const OBJ = { 1: 'clock', 2: 'bottle', 3: 'sneaker', 4: 'headphones', 5: 'phone'
 function renderThemes() {
   const box = $('#themesGrid'); if (!box) return;
   box.innerHTML = DAYS.map(d => `<a href="#challenge" class="theme t${d.n}" data-open="${d.n}">
-      <img class="th-obj" src="img/obj/${OBJ[d.n]}.webp?v=3" alt="" loading="lazy" width="500" height="500">
+      <img class="th-obj" src="img/obj/${OBJ[d.n]}.webp?v=4" alt="" loading="lazy" width="500" height="500">
       <span class="th-num">0${d.n}</span>
       <span class="th-in"><span class="th-k">${d.theme}</span><span class="th-t">${d.title}</span></span>
       <span class="th-go" aria-hidden="true">→</span></a>`).join('') +

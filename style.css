@@ -377,7 +377,8 @@ td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
 /* призыв + помощь */
 #feedback{padding-bottom:60px;padding-top:140px}
 .cta{position:relative;border-radius:36px;min-height:420px;display:flex;align-items:center;padding:64px;background:var(--lime);box-shadow:var(--shadow-lg)}
-.cta-obj{position:absolute;right:3%;bottom:-20px;width:min(420px,38%);height:auto;filter:drop-shadow(0 30px 40px rgba(29,20,48,.3));pointer-events:none}
+.cta-obj{position:absolute;right:3%;bottom:-20px;width:min(420px,38%);height:auto;pointer-events:none}
+.cta::after{content:'';position:absolute;right:calc(3% + min(420px,38%)*.2);bottom:-26px;width:calc(min(420px,38%)*.6);height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(29,20,48,.28),transparent);pointer-events:none}
 .cta-in{max-width:600px;position:relative}
 .cta h2{font-size:clamp(40px,5vw,72px);margin-bottom:16px}
 .cta p{color:#2d2540;margin-bottom:26px;font-size:18px}
@@ -562,3 +563,6 @@ td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
 .cur-ring.hover::after{opacity:1;transform:none}
 .cur-hide .cur-dot,.cur-hide .cur-ring{opacity:0}
 @media (prefers-reduced-motion:reduce){.how-glow i,.num{animation:none}}
+
+/* у растения тень между листьями выглядела как чёрные пятна — без тени */
+.th-obj[src*="plant"],.obj.o-plant img{filter:none}
