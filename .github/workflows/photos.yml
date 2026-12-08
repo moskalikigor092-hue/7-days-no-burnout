@@ -1,0 +1,24 @@
+name: Photos
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/photos.txt', '.github/workflows/photos.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p img/photos
+          while read id; do
+            [ -z "$id" ] && continue
+            curl -sL -A "Mozilla/5.0" "https://images.unsplash.com/$id?auto=format&fm=jpg&fit=crop&w=1440&q=78" -o "img/photos/$id.jpg"
+          done < tools/photos.txt
+          ls -la img/photos
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase
+          git add img/photos && git commit -m "Add self-hosted photos" && git push || echo "nothing to commit"
