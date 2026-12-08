@@ -87,7 +87,9 @@ const PHOTOS = {
   6: 'photo-1467453678174-768ec283a940',
   7: 'photo-1582298538104-fe2e74c27f59'
 };
-const img = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
+const img = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+// srcset: обычный и двойной размер для ретины; высоту не задаём, чтобы фото не обрезалось сервером
+const pic = (id, w, alt = '') => `<img src="${img(id, w)}" srcset="${img(id, w)} 1x, ${img(id, w * 2)} 2x" alt="${alt}" loading="lazy">`;
 
 const MOODS = [
   { v: 1, e: '😞', t: 'Очень плохо' },
@@ -144,19 +146,21 @@ function renderDay() {
   const glasses = Array.from({ length: WATER_MAX }, (_, i) => `<button class="glass ${i < s.water ? 'full' : ''}" data-i="${i}" aria-label="Стакан ${i + 1}">💧</button>`).join('');
   const swapped = lastDay !== d.n; lastDay = d.n;
   $('#dayPanel').innerHTML = `
+    <div class="dp-side">
     <div class="dp-media">
-      <img src="${img(PHOTOS[d.n], 900)}" alt="" loading="lazy">
+      ${pic(PHOTOS[d.n], 720)}
       <div class="dp-media-in">
         <div class="dp-kicker">День ${d.n} из 7 · ${d.theme}</div>
         <h3>${d.icon} ${d.title}</h3>
         ${isDone(d.n) ? '<span class="dp-badge">День выполнен ✓</span>' : `<span class="dp-count">${tasksDone(d.n)} / 3 задания</span>`}
       </div>
     </div>
-    <div class="dp-body">
     <div class="dp-why"><b>Почему это важно.</b> ${d.why}</div>
+    <div class="dp-tip"><span class="tip-k">Совет</span> ${d.tip}</div>
+    </div>
+    <div class="dp-body">
     <h4>Задания дня</h4>
     <ul class="tasks">${d.tasks.map((t, i) => `<li><label class="task ${s.tasks[i] ? 'checked' : ''}"><input type="checkbox" data-i="${i}" ${s.tasks[i] ? 'checked' : ''}><span class="box"></span><span class="tt">${t}</span></label></li>`).join('')}</ul>
-    <div class="dp-tip">💡 ${d.tip}</div>
     <h4>Дневник дня</h4>
     <div class="diary">
       <div class="field"><label>Настроение</label><div class="moods">${MOODS.map(m => `<button class="mood ${s.mood === m.v ? 'sel' : ''}" data-v="${m.v}" title="${m.t}">${m.e}</button>`).join('')}</div></div>
@@ -208,16 +212,17 @@ function renderResults() {
 function renderThemes() {
   const box = $('#themesGrid'); if (!box) return;
   box.innerHTML = DAYS.map(d => `<a href="#challenge" class="theme t${d.n}" data-open="${d.n}">
-      <img src="${img(PHOTOS[d.n], d.n === 1 ? 1100 : 700)}" alt="" loading="lazy">
+      ${pic(PHOTOS[d.n], d.n === 1 ? 900 : 520)}
       <span class="th-in"><span class="th-k">День ${d.n} · ${d.theme}</span><span class="th-t">${d.title}</span></span>
-      <span class="th-go" aria-hidden="true">→</span></a>`).join('');
+      <span class="th-go" aria-hidden="true">→</span></a>`).join('') +
+    `<a href="#challenge" class="theme-promo" data-open="1"><span class="tp-num">21</span><span class="tp-txt">задание на неделю — по 10–15 минут в день</span><span class="tp-go">Начать с первого дня <span class="arr">→</span></span></a>`;
   box.querySelectorAll('[data-open]').forEach(a => a.onclick = () => { state.current = +a.dataset.open; save(); renderAll(); });
 }
 
 // Конфетти, когда день выполнен
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#7c4dff', '#ff7ab6', '#ffd166', '#22a06b', '#a98bff'];
+  const colors = ['#6a3df0', '#ffb27d', '#d7f75b', '#1d1430', '#b9a2ff'];
   const layer = document.createElement('div'); layer.className = 'confetti'; document.body.appendChild(layer);
   for (let i = 0; i < 90; i++) {
     const p = document.createElement('i');
