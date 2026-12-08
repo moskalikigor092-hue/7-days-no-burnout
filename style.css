@@ -32,7 +32,8 @@
   --shadow-lg:0 2px 4px rgba(29,20,48,.05),0 14px 30px rgba(29,20,48,.10),0 40px 80px rgba(29,20,48,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
 body{font-family:var(--f-text),system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:var(--violet-d);text-decoration:none}
@@ -483,16 +484,17 @@ td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
   .th-obj{width:56%;top:-50px}
   .theme.t3 .th-obj{width:70%}
   .theme.t2 .th-obj,.theme.t5 .th-obj{width:32%}
-  .o-clock{width:96px;left:2%;top:96px}
-  .o-headphones{width:118px;right:0;top:92px}
+  .o-clock{width:92px;left:2%;top:88px}
+  .o-headphones{width:112px;right:0;top:86px}
   .o-sneaker{width:150px;left:-4%;top:auto;bottom:16px}
   .o-apple{width:86px;right:4%;top:auto;bottom:40px}
   .o-plant{display:none}
-  .hero{padding:200px 0 190px}
+  .hero{padding:225px 0 190px}
   .h-big{font-size:clamp(84px,26vw,120px)}
   .h-script{font-size:clamp(48px,14vw,64px)}
   .hero-stats>div{padding:10px 14px}
-  .cta-obj{width:170px;top:-90px}
+  .cta-obj{width:140px;top:-120px;right:-6px}
+  .cta{padding-top:56px}
   .steps{grid-template-columns:1fr}
   .day-tabs{grid-template-columns:repeat(4,1fr);gap:8px}
   .day-panel{padding:14px}
