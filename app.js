@@ -87,9 +87,9 @@ const PHOTOS = {
   6: 'photo-1467453678174-768ec283a940',
   7: 'photo-1582298538104-fe2e74c27f59'
 };
-const img = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+const img = (id, w) => `img/photos/${id}.jpg`;
 // srcset: обычный и двойной размер для ретины; высоту не задаём, чтобы фото не обрезалось сервером
-const pic = (id, w, alt = '') => `<img src="${img(id, w)}" srcset="${img(id, w)} 1x, ${img(id, w * 2)} 2x" alt="${alt}" loading="lazy">`;
+const pic = (id, w, alt = '') => `<img src="${img(id, w)}" alt="${alt}" loading="lazy">`;
 
 const MOODS = [
   { v: 1, e: '😞', t: 'Очень плохо' },
