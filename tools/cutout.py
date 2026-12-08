@@ -34,3 +34,14 @@ for i, t in enumerate(["ФОКУС", "25:00"]):
     bb = d.textbbox((0, 0), t, font=f)
     d.text((cx - (bb[2] - bb[0]) / 2, cy - int(w * 0.2) + i * int(w * 0.22)), t, font=f, fill=(255, 255, 255, 255))
 out.save("img/obj/phone.png", optimize=True); out.save("img/obj/phone.webp", quality=88, method=6)
+
+# горшок у растения перекрашиваем в белый (оставляем лёгкую тень для объёма)
+im = Image.open("img/obj/plant.png").convert("RGBA"); a = np.array(im).astype(float)
+h, w = a.shape[:2]
+r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+yy = np.arange(h)[:, None] * np.ones((1, w))
+pot = (yy > h * 0.57) & ~((g > r + 12) & (g > b + 12)) & (al > 0)
+v = 255 - (255 - (0.3 * r + 0.59 * g + 0.11 * b)) * 0.18
+for c in range(3): a[..., c][pot] = v[pot]
+out = Image.fromarray(a.astype("uint8"), "RGBA")
+out.save("img/obj/plant.png", optimize=True); out.save("img/obj/plant.webp", quality=88, method=6)
