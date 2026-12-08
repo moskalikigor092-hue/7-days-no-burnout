@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#7c4dff">
 </head>
 <body>
 
 <header class="header" id="top">
   <div class="container nav">
     <a href="index.html" class="logo"><span class="logo-mark">7</span><span>дней без выгорания</span></a>
-    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">Обоснование</a></li>
       <li><a href="#goal">Цель</a></li>
@@ -30,14 +31,18 @@
 </header>
 
 <section class="page-hero">
-  <div class="container">
-    <div class="crumbs"><a href="index.html">Главная</a> / Паспорт проекта</div>
-    <h1>Паспорт проекта</h1>
-    <p class="lead">Сайт-методичка с велнес-заданиями в формате дневника «7 дней без выгорания».</p>
-    <div class="meta-row">
-      <span class="pill">Команда: Яшин, Симашова, Казарина, Заботина</span>
-      <span class="pill">Целевая аудитория: студенты 1–2 курсов</span>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="container ph-grid">
+    <div>
+      <div class="crumbs"><a href="index.html">Главная</a> / Паспорт проекта</div>
+      <h1>Паспорт проекта</h1>
+      <p class="lead">Сайт-методичка с велнес-заданиями в формате дневника «7 дней без выгорания».</p>
+      <div class="meta-row">
+        <span class="pill">Команда: Яшин, Симашова, Казарина, Заботина</span>
+        <span class="pill">Целевая аудитория: студенты 1–2 курсов</span>
+      </div>
     </div>
+    <figure class="ph-photo"><img src="https://images.unsplash.com/photo-1758270704787-615782711641?auto=format&fit=crop&w=900&h=720&q=72" alt="Студенты разговаривают и занимаются в аудитории" width="900" height="720"></figure>
   </div>
 </section>
 
@@ -209,7 +214,7 @@
     <div><a href="index.html" class="logo"><span class="logo-mark">7</span><span>дней без выгорания</span></a><p>Студенческий велнес-челлендж. Учебный проект.</p></div>
     <div class="foot-links"><a href="index.html#challenge">Задания</a><a href="index.html#progress">Мой прогресс</a><a href="#team">Команда</a><a href="#budget">Смета</a></div>
   </div>
-  <div class="container copy">© 2026 «7 дней без выгорания» · Яшин И., Симашова П., Казарина В., Заботина К.</div>
+  <div class="container copy">© 2026 «7 дней без выгорания» · Яшин И., Симашова П., Казарина В., Заботина К. · Фото: Unsplash</div>
 </footer>
 
 <script src="site.js"></script>

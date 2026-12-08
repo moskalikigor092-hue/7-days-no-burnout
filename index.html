@@ -5,53 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>7 дней без выгорания — студенческий велнес-челлендж</title>
 <meta name="description" content="Сайт-дневник с велнес-заданиями на 7 дней для студентов 1–2 курсов: сон, вода, движение, стресс, фокус, питание и поддержка.">
+<meta name="theme-color" content="#7c4dff">
+<meta property="og:title" content="7 дней без выгорания">
+<meta property="og:description" content="Студенческий велнес-челлендж: 21 простое задание и дневник прогресса.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1758270705902-f50dde4add9f?auto=format&fit=crop&w=1200&h=630&q=72">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Перейти к содержанию</a>
 
 <header class="header" id="top">
   <div class="container nav">
     <a href="#top" class="logo"><span class="logo-mark">7</span><span>дней без выгорания</span></a>
-    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#themes">Темы</a></li>
       <li><a href="#how">Как это работает</a></li>
       <li><a href="#challenge">Задания</a></li>
       <li><a href="#progress">Мой прогресс</a></li>
       <li><a href="project.html">О проекте</a></li>
-      <li><a href="project.html#team">Команда</a></li>
       <li><a href="#challenge" class="btn-nav">Начать</a></li>
     </ul>
   </div>
 </header>
 
-<section class="hero">
+<main id="main">
+<section class="hero" data-enter>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="container hero-grid">
-    <div>
-      <span class="pill">Студенческий велнес-челлендж</span>
-      <h1>7 дней <span class="accent">без выгорания</span></h1>
-      <p class="lead">Конец семестра, дедлайны, сессия — и сил всё меньше. Этот дневник поможет за неделю вернуть базовые привычки: сон, воду, движение и спокойствие. Всего 10–15 минут в день.</p>
-      <div class="btns">
-        <a href="#challenge" class="btn btn-primary">Начать челлендж →</a>
-        <a href="project.html" class="btn btn-ghost">О проекте</a>
+    <div class="hero-copy">
+      <span class="pill e-up">Велнес-челлендж для студентов 1–2 курсов</span>
+      <h1><span class="ln"><span>7 дней</span></span><span class="ln"><span class="accent">без выгорания</span></span></h1>
+      <p class="lead e-up">Конец семестра, дедлайны, сессия — и сил всё меньше. Этот дневник поможет за неделю вернуть базовые привычки: сон, воду, движение и спокойствие.</p>
+      <div class="btns e-up">
+        <a href="#challenge" class="btn btn-primary">Начать челлендж <span class="arr">→</span></a>
+        <a href="#themes" class="btn btn-ghost">Смотреть темы</a>
       </div>
-      <div class="hero-stats">
-        <div><b>7</b><span>дней</span></div>
-        <div><b>21</b><span>задание</span></div>
+      <div class="hero-stats e-up">
+        <div><b data-count="7">7</b><span>дней</span></div>
+        <div><b data-count="21">21</b><span>задание</span></div>
         <div><b>10–15</b><span>минут в день</span></div>
       </div>
     </div>
-    <div class="hero-card">
-      <div class="hc-title">Твой прогресс</div>
-      <svg class="ring" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52"/></svg>
-      <div class="ring-label"><b class="js-pct">0%</b><span>выполнено</span></div>
-      <div class="hc-row"><span>Дней пройдено</span><b><span class="js-days-done">0</span> / 7</b></div>
-      <div class="hc-row"><span>Заданий выполнено</span><b><span class="js-tasks-done">0</span> / 21</b></div>
-      <div class="hc-row"><span>Дней подряд</span><b class="js-streak">0</b></div>
+
+    <div class="hero-stage e-media">
+      <figure class="hs-photo"><img src="https://images.unsplash.com/photo-1758270705902-f50dde4add9f?auto=format&fit=crop&w=1000&h=1200&q=75" alt="Студенты в аудитории делают общее селфи" width="1000" height="1200"></figure>
+      <figure class="hs-photo2"><img src="https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?auto=format&fit=crop&w=500&h=500&q=72" alt="Записи в дневнике" width="500" height="500"></figure>
+      <div class="chip c1"><span>🌙</span> Сон 7–9 часов</div>
+      <div class="chip c2"><span>💧</span> 6–8 стаканов воды</div>
+      <div class="chip c3"><span>🌬️</span> Дыхание 4-7-8</div>
+      <div class="hero-card glass">
+        <div class="hc-top">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff7ab6"/></linearGradient></defs>
+              <circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="ring-label"><b class="js-pct">0%</b></div>
+          </div>
+          <div><div class="hc-title">Твой прогресс</div><div class="hc-sub">сохраняется в браузере</div></div>
+        </div>
+        <div class="hc-row"><span>Дней пройдено</span><b><span class="js-days-done">0</span> / 7</b></div>
+        <div class="hc-row"><span>Заданий</span><b><span class="js-tasks-done">0</span> / 21</b></div>
+        <div class="hc-row"><span>Дней подряд</span><b class="js-streak">0</b></div>
+      </div>
     </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Темы челленджа">
+  <div class="mq-track">
+    <span>🌙 Сон</span><span>💧 Вода</span><span>🏃 Движение</span><span>🌬️ Дыхание</span><span>📵 Фокус</span><span>🍎 Питание</span><span>💜 Поддержка</span>
+    <span aria-hidden="true">🌙 Сон</span><span aria-hidden="true">💧 Вода</span><span aria-hidden="true">🏃 Движение</span><span aria-hidden="true">🌬️ Дыхание</span><span aria-hidden="true">📵 Фокус</span><span aria-hidden="true">🍎 Питание</span><span aria-hidden="true">💜 Поддержка</span>
+  </div>
+</div>
+
+<section id="themes">
+  <div class="container">
+    <div class="section-head split-head">
+      <div><span class="pill">7 тем недели</span><h2>Один день — одна привычка</h2></div>
+      <p>Каждый день посвящён одной базовой потребности организма. Нажми на тему, чтобы открыть её задания.</p>
+    </div>
+    <div class="themes" id="themesGrid"></div>
   </div>
 </section>
 
@@ -61,12 +102,20 @@
       <span class="pill">Как это работает</span>
       <h2>Четыре шага к себе</h2>
     </div>
-    <div class="grid g4">
-      <div class="card step"><div class="num">1</div><h3>Открой день</h3><p>Каждый день — одна тема: сон, вода, движение, стресс, фокус, питание и поддержка.</p></div>
-      <div class="card step"><div class="num">2</div><h3>Выполни 3 задания</h3><p>Простые действия на 10–15 минут, которые легко встроить в учебный день.</p></div>
-      <div class="card step"><div class="num">3</div><h3>Заполни дневник</h3><p>Отметь настроение, энергию, сон и воду — так ты увидишь, как меняется твоё состояние.</p></div>
-      <div class="card step"><div class="num">4</div><h3>Следи за прогрессом</h3><p>Прогресс сохраняется в браузере на этом устройстве. Регистрация не нужна.</p></div>
-    </div>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><h3>Открой день</h3><p>Каждый день — одна тема: сон, вода, движение, стресс, фокус, питание и поддержка.</p></li>
+      <li class="step"><div class="num">2</div><h3>Выполни 3 задания</h3><p>Простые действия на 10–15 минут, которые легко встроить в учебный день.</p></li>
+      <li class="step"><div class="num">3</div><h3>Заполни дневник</h3><p>Отметь настроение, энергию, сон и воду — так видно, как меняется твоё состояние.</p></li>
+      <li class="step"><div class="num">4</div><h3>Следи за прогрессом</h3><p>Прогресс сохраняется в браузере на этом устройстве. Регистрация не нужна.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="statement" aria-label="Идея проекта">
+  <div class="st-glow" aria-hidden="true"></div>
+  <div class="container st-grid">
+    <p class="wh">Выгорание не случается за один день — и восстановление тоже. Семь маленьких шагов помогают вернуть <strong>сон, энергию и ощущение,</strong> что ты справляешься с учёбой, а не она с тобой.</p>
+    <figure class="st-photo"><img src="https://images.unsplash.com/photo-1522075782449-e45a34f1ddfb?auto=format&fit=crop&w=800&h=1000&q=72" alt="Девушка сидит на скамейке и смотрит на закат в горах" loading="lazy" width="800" height="1000"></figure>
   </div>
 </section>
 
@@ -79,7 +128,7 @@
     </div>
     <div class="progress-line"><div class="pl-bar"><span class="js-bar"></span></div><div class="pl-txt"><b class="js-pct">0%</b> · дней: <b class="js-days-done">0</b>/7 · заданий: <b class="js-tasks-done">0</b>/21</div></div>
     <div class="day-tabs" id="dayTabs"></div>
-    <div class="day-panel card" id="dayPanel"></div>
+    <div class="day-panel" id="dayPanel"></div>
   </div>
 </section>
 
@@ -92,10 +141,10 @@
     </div>
     <div class="finish card" id="finish" hidden>🎉 <b>Челлендж пройден!</b> Ты выполнил все 21 задание. Выбери 1–2 привычки, которые оставишь себе, и не забудь оставить отзыв — это поможет проекту.</div>
     <div class="grid g4 avgs">
-      <div class="card stat"><div class="sv" id="avgMood">—</div><div class="sl">среднее настроение (из 5)</div></div>
-      <div class="card stat"><div class="sv" id="avgEnergy">—</div><div class="sl">средняя энергия (из 10)</div></div>
-      <div class="card stat"><div class="sv" id="avgSleep">—</div><div class="sl">средний сон, часов</div></div>
-      <div class="card stat"><div class="sv" id="sumWater">—</div><div class="sl">стаканов воды за неделю</div></div>
+      <div class="card stat"><div class="st-ic">😊</div><div class="sv" id="avgMood">—</div><div class="sl">среднее настроение (из 5)</div></div>
+      <div class="card stat"><div class="st-ic">⚡</div><div class="sv" id="avgEnergy">—</div><div class="sl">средняя энергия (из 10)</div></div>
+      <div class="card stat"><div class="st-ic">🌙</div><div class="sv" id="avgSleep">—</div><div class="sl">средний сон, часов</div></div>
+      <div class="card stat"><div class="st-ic">💧</div><div class="sv" id="sumWater">—</div><div class="sl">стаканов воды за неделю</div></div>
     </div>
     <div class="grid g2 res-grid">
       <div class="card">
@@ -114,13 +163,14 @@
 
 <section id="feedback">
   <div class="container">
-    <div class="cta card">
-      <div>
+    <div class="cta">
+      <img class="cta-bg" src="https://images.unsplash.com/photo-1530047139082-5435ca3c4614?auto=format&fit=crop&w=1600&h=700&q=72" alt="" loading="lazy">
+      <div class="cta-in">
         <h2>Расскажи, как прошла неделя</h2>
         <p>Короткий анонимный опрос в конце челленджа помогает понять, что сработало, и сделать следующий сезон лучше.</p>
         <p class="fb-note" id="fbNote" hidden>Форма обратной связи появится к началу челленджа.</p>
+        <a href="#" class="btn btn-light" id="feedbackBtn">Оставить отзыв <span class="arr">→</span></a>
       </div>
-      <a href="#" class="btn btn-light" id="feedbackBtn">Оставить отзыв</a>
     </div>
   </div>
 </section>
@@ -136,13 +186,15 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="container foot">
     <div><a href="#top" class="logo"><span class="logo-mark">7</span><span>дней без выгорания</span></a><p>Студенческий велнес-челлендж. Учебный проект.</p></div>
     <div class="foot-links"><a href="#challenge">Задания</a><a href="#progress">Мой прогресс</a><a href="project.html">Паспорт проекта</a><a href="project.html#team">Команда</a></div>
   </div>
-  <div class="container copy">© 2026 «7 дней без выгорания» · Яшин И., Симашова П., Казарина В., Заботина К.</div>
+  <div class="container foot-word" aria-hidden="true">без выгорания</div>
+  <div class="container copy">© 2026 «7 дней без выгорания» · Яшин И., Симашова П., Казарина В., Заботина К. · Фото: Unsplash</div>
 </footer>
 
 <script src="site.js"></script>

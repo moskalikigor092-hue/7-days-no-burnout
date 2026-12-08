@@ -77,6 +77,18 @@ const DAYS = [
   }
 ];
 
+// Фото для каждого дня (Unsplash, бесплатная лицензия)
+const PHOTOS = {
+  1: 'photo-1531353826977-0941b4779a1c',
+  2: 'photo-1624948465027-6f9b51067557',
+  3: 'photo-1476722817135-8d33bf111a0c',
+  4: 'photo-1506126613408-eca07ce68773',
+  5: 'photo-1515378960530-7c0da6231fb1',
+  6: 'photo-1467453678174-768ec283a940',
+  7: 'photo-1582298538104-fe2e74c27f59'
+};
+const img = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
+
 const MOODS = [
   { v: 1, e: '😞', t: 'Очень плохо' },
   { v: 2, e: '😕', t: 'Так себе' },
@@ -126,15 +138,21 @@ function renderTabs() {
   document.querySelectorAll('.day-tab').forEach(b => b.onclick = () => { state.current = +b.dataset.n; save(); renderAll(); document.getElementById('challenge').scrollIntoView({ behavior: 'smooth' }); });
 }
 
+let lastDay = null;
 function renderDay() {
   const d = DAYS[state.current - 1], s = state.days[d.n];
   const glasses = Array.from({ length: WATER_MAX }, (_, i) => `<button class="glass ${i < s.water ? 'full' : ''}" data-i="${i}" aria-label="Стакан ${i + 1}">💧</button>`).join('');
+  const swapped = lastDay !== d.n; lastDay = d.n;
   $('#dayPanel').innerHTML = `
-    <div class="dp-head">
-      <div class="dp-icon">${d.icon}</div>
-      <div><div class="dp-kicker">День ${d.n} из 7 · ${d.theme}</div><h3>${d.title}</h3></div>
-      ${isDone(d.n) ? '<span class="dp-badge">День выполнен ✓</span>' : `<span class="dp-count">${tasksDone(d.n)} / 3</span>`}
+    <div class="dp-media">
+      <img src="${img(PHOTOS[d.n], 900)}" alt="" loading="lazy">
+      <div class="dp-media-in">
+        <div class="dp-kicker">День ${d.n} из 7 · ${d.theme}</div>
+        <h3>${d.icon} ${d.title}</h3>
+        ${isDone(d.n) ? '<span class="dp-badge">День выполнен ✓</span>' : `<span class="dp-count">${tasksDone(d.n)} / 3 задания</span>`}
+      </div>
     </div>
+    <div class="dp-body">
     <div class="dp-why"><b>Почему это важно.</b> ${d.why}</div>
     <h4>Задания дня</h4>
     <ul class="tasks">${d.tasks.map((t, i) => `<li><label class="task ${s.tasks[i] ? 'checked' : ''}"><input type="checkbox" data-i="${i}" ${s.tasks[i] ? 'checked' : ''}><span class="box"></span><span class="tt">${t}</span></label></li>`).join('')}</ul>
@@ -150,9 +168,12 @@ function renderDay() {
     <div class="dp-nav">
       ${d.n > 1 ? `<button class="btn btn-ghost" data-go="${d.n - 1}">← День ${d.n - 1}</button>` : '<span></span>'}
       ${d.n < 7 ? `<button class="btn btn-primary" data-go="${d.n + 1}">День ${d.n + 1} →</button>` : `<a class="btn btn-primary" href="#progress">Мои итоги →</a>`}
+    </div>
     </div>`;
+  const P0 = $('#dayPanel');
+  if (swapped) { P0.classList.remove('swap'); void P0.offsetWidth; P0.classList.add('swap'); }
   const P = $('#dayPanel');
-  P.querySelectorAll('.tasks input').forEach(c => c.onchange = () => { s.tasks[+c.dataset.i] = c.checked; save(); renderAll(); });
+  P.querySelectorAll('.tasks input').forEach(c => c.onchange = () => { const was = isDone(d.n); s.tasks[+c.dataset.i] = c.checked; save(); renderAll(); if (!was && isDone(d.n)) confetti(); });
   P.querySelectorAll('.mood').forEach(b => b.onclick = () => { s.mood = +b.dataset.v; save(); renderDay(); renderResults(); });
   const en = P.querySelector('.energy'); en.oninput = () => { s.energy = +en.value; P.querySelector('.js-en').textContent = en.value; save(); renderResults(); };
   const sl = P.querySelector('.sleep'); sl.oninput = () => { s.sleep = sl.value; save(); renderResults(); };
@@ -174,17 +195,47 @@ function renderResults() {
   $('#avgSleep').textContent = avg(vals('sleep'));
   $('#sumWater').textContent = vals('water').reduce((x, y) => x + y, 0) || '—';
   // мини-график настроения и энергии
-  $('#chart').innerHTML = DAYS.map(d => {
-    const s = state.days[d.n];
-    const mh = s.mood ? s.mood * 20 : 0, eh = s.energy ? s.energy * 10 : 0;
-    return `<div class="col"><div class="bars"><span class="b mood-b" style="height:${mh}%" title="Настроение"></span><span class="b en-b" style="height:${eh}%" title="Энергия"></span></div><small>Д${d.n}</small></div>`;
-  }).join('');
+  const chart = $('#chart');
+  if (!chart.children.length) chart.innerHTML = DAYS.map(d => `<div class="col"><div class="bars"><span class="b mood-b" title="Настроение"></span><span class="b en-b" title="Энергия"></span></div><small>Д${d.n}</small></div>`).join('');
+  DAYS.forEach((d, i) => {
+    const s = state.days[d.n], col = chart.children[i];
+    col.querySelector('.mood-b').style.height = (s.mood ? s.mood * 20 : 0) + '%';
+    col.querySelector('.en-b').style.height = (s.energy ? s.energy * 10 : 0) + '%';
+  });
+}
+
+// Карточки «7 тем недели»
+function renderThemes() {
+  const box = $('#themesGrid'); if (!box) return;
+  box.innerHTML = DAYS.map(d => `<a href="#challenge" class="theme t${d.n}" data-open="${d.n}">
+      <img src="${img(PHOTOS[d.n], d.n === 1 ? 1100 : 700)}" alt="" loading="lazy">
+      <span class="th-in"><span class="th-k">День ${d.n} · ${d.theme}</span><span class="th-t">${d.title}</span></span>
+      <span class="th-go" aria-hidden="true">→</span></a>`).join('');
+  box.querySelectorAll('[data-open]').forEach(a => a.onclick = () => { state.current = +a.dataset.open; save(); renderAll(); });
+}
+
+// Конфетти, когда день выполнен
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#7c4dff', '#ff7ab6', '#ffd166', '#22a06b', '#a98bff'];
+  const layer = document.createElement('div'); layer.className = 'confetti'; document.body.appendChild(layer);
+  for (let i = 0; i < 90; i++) {
+    const p = document.createElement('i');
+    p.style.left = 50 + (Math.random() - .5) * 30 + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--x', (Math.random() - .5) * 90 + 'vw');
+    p.style.setProperty('--y', 40 + Math.random() * 70 + 'vh');
+    p.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+    p.style.animationDelay = Math.random() * .15 + 's';
+    layer.appendChild(p);
+  }
+  setTimeout(() => layer.remove(), 2200);
 }
 
 function renderAll() { renderTabs(); renderDay(); renderProgress(); renderResults(); }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderAll();
+  renderAll(); renderThemes();
   $('#resetBtn').onclick = () => {
     if (!$('#resetBtn').dataset.confirm) { $('#resetBtn').dataset.confirm = 1; $('#resetBtn').textContent = 'Точно сбросить? Нажми ещё раз'; return; }
     try { localStorage.removeItem(KEY); } catch (e) {}
