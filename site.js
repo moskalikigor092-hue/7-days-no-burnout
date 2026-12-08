@@ -51,6 +51,46 @@
     }
   }
 
+
+  // шаги: монетка переворачивается по нажатию, свет за стеклом идёт за курсором
+  document.querySelectorAll('.step').forEach(function (st) {
+    st.addEventListener('pointermove', function (e) {
+      var r = st.getBoundingClientRect();
+      st.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      st.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    var n = st.querySelector('.num');
+    if (n) n.addEventListener('click', function () {
+      var on = n.classList.toggle('on');
+      n.setAttribute('aria-pressed', on ? 'true' : 'false');
+      n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+    });
+  });
+
+  // свой курсор: только для мыши
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var dot = document.createElement('div'), ring = document.createElement('div');
+    dot.className = 'cur-dot'; ring.className = 'cur-ring';
+    document.body.append(dot, ring); html.classList.add('cur-on', 'cur-hide');
+    var x = -100, y = -100, rx = -100, ry = -100;
+    document.addEventListener('pointermove', function (e) {
+      x = e.clientX; y = e.clientY; html.classList.remove('cur-hide');
+      dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      var t = e.target.closest && e.target.closest('a,button,label,.theme,input[type=range]');
+      ring.classList.toggle('hover', !!t);
+      ring.classList.toggle('dark', !!(e.target.closest && e.target.closest('.hero,#how,.statement,.footer,.theme.t1,.theme.t4,.theme.t7')));
+    });
+    document.addEventListener('pointerdown', function () { ring.classList.add('down'); });
+    document.addEventListener('pointerup', function () { ring.classList.remove('down'); });
+    document.documentElement.addEventListener('pointerleave', function () { html.classList.add('cur-hide'); });
+    (function loop() {
+      var k = reduced ? 1 : 0.2;
+      rx += (x - rx) * k; ry += (y - ry) * k;
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
   // счётчики в первом экране
   if (!reduced) document.querySelectorAll('[data-count]').forEach(function (el) {
     var to = +el.dataset.count, t0 = null;
